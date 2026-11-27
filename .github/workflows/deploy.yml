@@ -33,6 +33,10 @@ jobs:
         run: |
           mkdir -p dist/previews/dr-pawan-shukla
           cp -R previews/dr-pawan-shukla/. dist/previews/dr-pawan-shukla/
+      - name: Add Yash Jewellers preview
+        run: |
+          mkdir -p dist/previews/yash-jewellers
+          cp -R previews/yash-jewellers/. dist/previews/yash-jewellers/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

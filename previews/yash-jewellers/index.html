@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yash Jewellers in Kawardha — explore gold, silver and bridal jewellery at our Naveen Bazar showroom." />
+  <title>Yash Jewellers | Kawardha</title>
+  <link rel="icon" type="image/png" href="assets/yash-jewellers-logo.png" />
+  <link rel="apple-touch-icon" href="assets/yash-jewellers-logo.png" />
+  <meta name="theme-color" content="#241613" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#221b17; --muted:#625e59; --paper:#f0f2ef; --warm:#e1e3dc; --gold:#8b642f; --line:#d3d7d0; --white:#fffdf9; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:'DM Sans',sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select, textarea { font:inherit; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:3px solid #c7954f; outline-offset:4px; }
+    ::selection { background:#c9a36e; color:#231a13; }
+    .shell { width:min(1160px, calc(100% - 48px)); margin:0 auto; }
+    .shell-wide { width:min(1600px, calc(100% - 64px)); }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+    .brand { display:flex; align-items:center; gap:12px; font-size:13px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; }
+    .brand-mark { width:48px; height:48px; border:1px solid var(--gold); border-radius:50%; display:block; object-fit:cover; background:#0a0907; box-shadow:0 0 0 4px var(--paper); }
+    .brand-copy { line-height:1.15; }
+    .brand-copy small { display:block; margin-top:4px; color:var(--gold); font-size:11px; letter-spacing:.16em; font-weight:600; }
+    .nav-links { display:flex; gap:30px; color:var(--muted); font-size:13px; }
+    .nav-links a:hover { color:var(--ink); }
+    .nav-cta, .button { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--ink); background:var(--ink); color:var(--white); padding:12px 18px; font-size:14px; font-weight:600; letter-spacing:.02em; transition:.25s ease; }
+    .nav-cta:hover, .button:hover { background:#6f4b22; border-color:#6f4b22; color:var(--white); transform:translateY(-2px); }
+    .hero { position:relative; overflow:hidden; background:#241613; color:var(--white); padding:clamp(32px, 4vw, 72px); display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(32px, 4vw, 72px); align-items:center; }
+    .hero::before { content:'YASH'; position:absolute; right:-18px; bottom:-56px; color:rgba(229,183,104,.08); font:700 clamp(10rem,25vw,24rem)/.8 'Playfair Display',serif; letter-spacing:-.03em; pointer-events:none; }
+    .hero-copy, .hero-image { position:relative; z-index:1; }
+    .hero-copy { padding:14px 0 10px; }
+    .hero-copy h1 { max-width:620px; margin:0 0 24px; font:600 clamp(3rem, 5.5vw, 5.2rem)/.95 'Playfair Display',serif; letter-spacing:-.03em; }
+    .hero-copy h1 em { color:#e4b979; font-style:normal; }
+    .hero-copy p { max-width:480px; color:#d9cdc3; font-size:17px; margin:0 0 32px; }
+    .hero-actions { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .text-link { font-size:13px; font-weight:600; border-bottom:1px solid var(--gold); padding-bottom:4px; }
+    .hero-note { display:flex; align-items:center; gap:12px; margin-top:50px; color:#d9cdc3; font-size:12px; }
+    .hero-note span { display:block; width:38px; height:1px; background:#e4b979; }
+    .hero-image { position:relative; height:560px; background:#d8c6ad; overflow:hidden; border:1px solid rgba(255,255,255,.22); }
+    .hero-image img { width:100%; height:100%; display:block; object-fit:cover; filter:saturate(.85); }
+    .hero-image::before { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(21,15,10,.04), rgba(21,15,10,.58)); pointer-events:none; }
+    .hero-image::after { content:''; position:absolute; inset:18px; border:1px solid rgba(255,253,249,.65); pointer-events:none; z-index:2; }
+    .hero-logo { position:absolute; top:26px; right:26px; z-index:3; width:74px; height:74px; border-radius:50%; border:1px solid rgba(228,185,121,.8); box-shadow:0 0 0 5px rgba(36,22,19,.42); }
+    .hero-image img.hero-logo { min-height:0; width:74px; height:74px; object-fit:cover; }
+    .category-rail { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--line); }
+    .category-rail a { padding:22px 20px; color:var(--muted); font-size:12px; letter-spacing:.14em; text-transform:uppercase; border-right:1px solid var(--line); transition:.25s ease; }
+    .category-rail a:last-child { border-right:0; }
+    .category-rail a:hover { color:var(--ink); background:var(--warm); }
+    .social-strip { background:#e4b979; color:#241613; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:18px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+    .social-strip strong { font-weight:700; }
+    .social-strip a { border-bottom:1px solid rgba(36,22,19,.65); padding-bottom:3px; font-weight:700; }
+    .intro { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:56px 0; display:grid; grid-template-columns:1fr 1.4fr; gap:90px; }
+    .intro h2, .collection h2, .visit h2 { margin:12px 0 0; font:600 clamp(2.3rem, 4vw, 4.2rem)/1.02 'Playfair Display',serif; letter-spacing:-.03em; }
+    .intro-copy { color:var(--muted); font-size:16px; max-width:650px; }
+    .intro-copy p { margin:0 0 18px; }
+    .collection { padding:72px 0 56px; }
+    .collection-head { display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:44px; }
+    .collection-head p { max-width:300px; margin:0; color:var(--muted); font-size:14px; }
+    .collection-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .collection-card { display:block; overflow:hidden; background:transparent; }
+    .collection-card img { width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:center 64%; display:block; transition:filter .3s ease; }
+    .collection-card:hover img { filter:brightness(1.06); }
+    .collection-card div { color:var(--ink); padding:20px 0; }
+    .collection-card h3 { margin:0 0 4px; font:500 27px 'Playfair Display',serif; }
+    .collection-card p { margin:0; font-size:14px; color:var(--muted); }
+    .trust { background:var(--ink); color:var(--white); padding:76px 16px; }
+    .trust-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:34px; align-items:start; }
+    .trust h2 { margin:0; font:500 36px/1.05 'Playfair Display',serif; letter-spacing:-.03em; }
+    .trust-item { padding:0; }
+    .trust-item strong { display:block; color:#e4b979; font-size:13px; margin-bottom:8px; }
+    .trust-item p { color:#c8beb4; font-size:16px; margin:0; }
+    .visit { display:grid; grid-template-columns:1fr 1fr; gap:80px; padding:72px 0; align-items:center; }
+    .visit-copy p { color:var(--muted); max-width:470px; margin:22px 0 28px; }
+    .address { border-top:1px solid var(--line); padding-top:20px; max-width:380px; }
+    .address strong { display:block; font-size:14px; margin-bottom:6px; }
+    .address span { color:var(--muted); font-size:14px; }
+    .visit-art { background:var(--warm); position:relative; display:grid; place-items:center; overflow:hidden; }
+    .visit-art img { width:100%; height:520px; object-fit:cover; object-position:center 70%; display:block; }
+    .contact { background:#dce2db; padding:64px 16px; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+    .contact h2 { margin:12px 0 14px; font:600 clamp(2.5rem, 4vw, 4.3rem)/1 'Playfair Display',serif; letter-spacing:-.03em; }
+    .contact p { max-width:430px; color:var(--muted); }
+    form { display:grid; gap:14px; }
+    label { display:grid; gap:6px; color:#4a4d48; font-size:14px; font-weight:600; }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    input, select, textarea { font-size:16px; caret-color:var(--gold); width:100%; border:1px solid #b8c0b6; background:rgba(255,255,255,.64); color:var(--ink); padding:14px 15px; border-radius:0; }
+    textarea { min-height:106px; resize:vertical; }
+    input::placeholder, textarea::placeholder { color:#5f625d; }
+    .form-status { color:#3f4d40; font-size:13px; min-height:20px; }
+    footer { padding:26px 0; background:var(--paper); color:var(--muted); font-size:12px; display:flex; justify-content:space-between; gap:20px; }
+    h1,h2,h3 { text-wrap:balance; }
+    p { text-wrap:pretty; }
+    section,[id="gold"],[id="bridal"],[id="silver"] { scroll-margin-top:24px; }
+    .hero .button { background:#e4b979; border-color:#e4b979; color:#241613; }
+    .hero .button:hover { background:#f2d5a9; border-color:#f2d5a9; }
+    .nav-links { font-size:14px; }
+    .nav-links a,.text-link { min-height:44px; display:inline-flex; align-items:center; }
+    .collection-grid { gap:24px; }
+    .collection-card h3 { font-size:28px; }
+    .collection-card:focus-visible { outline-offset:6px; }
+    .intro h2,.collection h2,.visit h2,.contact h2 { margin-top:0; }
+    .social-strip { letter-spacing:0; text-transform:none; font-size:14px; }
+    .contact-note { font-size:14px; }
+    #message-result { padding-top:16px; border-top:1px solid #a5afa1; }
+    #prepared-message { min-height:190px; margin-bottom:14px; background:var(--white); }
+    .form-status { font-size:14px; }
+    select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23221b17' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; padding-right:42px; }
+    @media (min-width:801px) and (max-width:1050px) { .hero { padding:32px; gap:24px; }.hero-image { height:510px; }.intro,.visit,.contact-grid { gap:36px; }.trust-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:800px) { .shell{width:min(100% - 32px,560px)} .nav-links{display:none}.brand{gap:10px;font-size:12px;letter-spacing:.13em}.brand-mark{width:44px;height:44px}.brand-copy small{font-size:11px;letter-spacing:.12em}.nav-cta{padding:10px 12px;font-size:12px;max-width:126px;text-align:center}.hero,.intro,.visit,.contact-grid{grid-template-columns:1fr;gap:42px}.hero{padding:40px 24px 24px;min-height:0}.hero::before{font-size:9rem;bottom:-12px}.hero-copy h1{font-size:clamp(2.8rem,10vw,4.5rem)}.hero-note{margin-top:28px}.hero-actions{gap:12px}.hero-actions .button{width:100%}.hero-image{height:400px}.hero-image img{height:100%}.hero-logo{width:60px;height:60px;top:20px;right:20px}.hero-image img.hero-logo{min-height:0;width:60px;height:60px}.category-rail{grid-template-columns:repeat(3,1fr)}.category-rail a{font-size:12px;letter-spacing:0;text-transform:none;padding:14px 8px;text-align:center}.category-rail a:last-child{border-bottom:0}.social-strip{display:block;padding:16px}.social-strip a{display:inline-block;margin-top:10px}.intro,.collection,.visit{padding:48px 0}.collection-head{display:block}.collection-head p{margin-top:18px}.collection-grid{grid-template-columns:1fr}.collection-card{min-height:320px}.trust-grid{grid-template-columns:1fr;gap:24px}.trust h2{grid-column:1/-1}.visit-art{min-height:320px}.visit-art img{height:380px}.field-row{grid-template-columns:1fr}footer{display:block}footer span{display:block;margin-top:5px} }
+    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important} }
+  </style>
+</head>
+<body>
+  <header class="shell shell-wide nav">
+    <a class="brand" href="#top" aria-label="Yash Jewellers home"><img class="brand-mark" src="assets/yash-jewellers-logo.png" alt="Yash Jewellers logo" /><span class="brand-copy">Yash Jewellers<small>Kawardha</small></span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#collections">Collections</a><a href="#story">Our story</a><a href="#visit">Visit us</a></nav>
+    <a class="nav-cta" href="#visit">Visit the showroom</a>
+  </header>
+
+  <main id="top">
+    <section class="shell shell-wide hero">
+      <div class="hero-copy">
+        <h1>Jewellery with a <em>quiet glow.</em></h1>
+        <p>Gold, silver and bridal jewellery for the celebrations you carry with you. Discover your next keepsake at Yash Jewellers, Kawardha.</p>
+        <div class="hero-actions"><a class="button" href="#collections">Explore collections</a><a class="text-link" href="#visit">Find the showroom</a></div>
+        <div class="hero-note"><span></span> NAVEEN BAZAR · KAWARDHA · CHHATTISGARH</div>
+      </div>
+      <div class="hero-image"><img src="assets/indian-bridal-necklace.png" alt="Indian gold bridal necklace set arranged on red silk with marigold flowers" /><img class="hero-logo" src="assets/yash-jewellers-logo.png" alt="" aria-hidden="true" /></div>
+    </section>
+
+    <nav class="shell shell-wide category-rail" aria-label="Jewellery categories"><a href="#gold">Gold Jewellery</a><a href="#bridal">Bridal Sets</a><a href="#silver">Silver Jewellery</a></nav>
+    <div class="shell shell-wide social-strip"><span><strong>Customised jewellery</strong> · Shine like you want to</span><a href="https://www.instagram.com/yash_jwellers_kawardha/" target="_blank" rel="noreferrer">See the latest pieces on Instagram</a></div>
+
+
+
+    <section id="collections" class="shell collection">
+      <div class="collection-head"><div><h2>Find a piece to make yours.</h2></div><p>Explore our gold, bridal and silver collections. Select a collection to prepare a message for the showroom.</p></div>
+      <div class="collection-grid">
+        <a id="gold" class="collection-card" data-interest="Gold jewellery" href="#enquire"><img src="assets/gold-necklace-clean.png" alt="Gold necklace with floral and filigree details" loading="lazy" width="942" height="1670" /><div><h3>Gold Jewellery</h3><p>Everyday favourites and celebration pieces.</p></div></a>
+        <a id="bridal" class="collection-card" data-interest="Bridal sets" href="#enquire"><img src="assets/bridal-necklace-clean.png" alt="Traditional gold necklace with an ornate pendant" loading="lazy" width="942" height="1670" /><div><h3>Bridal Sets</h3><p>Traditional jewellery for your wedding day.</p></div></a>
+        <a id="silver" class="collection-card" data-interest="Silver jewellery" href="#enquire"><img src="assets/silver-jewellery-clean.png" alt="Ornate silver jewellery shown on a black glove" loading="lazy" width="942" height="1670" /><div><h3>Silver Jewellery</h3><p>Silver pieces with beautifully worked details.</p></div></a>
+      </div>
+    </section>
+
+    <section id="story" class="shell intro">
+      <div><h2>Made for the moments that stay.</h2></div>
+      <div class="intro-copy"><p>At Yash Jewellers, choosing jewellery is personal. Our showroom in Kawardha is a place to take your time, compare details, and find a piece that feels like yours.</p><p>From everyday gold to customised pieces for a once-in-a-lifetime celebration, begin with a conversation and leave with something worth keeping.</p></div>
+    </section>
+
+    <section class="trust"><div class="shell trust-grid"><h2>A better way to choose jewellery.</h2><div class="trust-item"><strong>TAKE YOUR TIME</strong><p>Start with a relaxed, personal conversation in our showroom.</p></div><div class="trust-item"><strong>LOCAL TO KAWARDHA</strong><p>Find us at Naveen Bazar, close to the heart of the city.</p></div><div class="trust-item"><strong>MADE FOR YOU</strong><p>Tell us what you are looking for and we will help you explore.</p></div></div></section>
+
+    <section id="visit" class="shell visit"><div class="visit-copy"><h2>Visit us in Kawardha.</h2><p>Visit Yash Jewellers in Kawardha to explore the collection in person. If you are planning for a wedding, gift, or personal milestone, bring your ideas or a photo of a design you love.</p><div class="address"><strong>Yash Jewellers</strong><span>Naveen Bazar<br />Kawardha, Kabirdham, Chhattisgarh 491995</span></div><br /><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Yash+Jewellers+Naveen+Bazar+Kawardha" target="_blank" rel="noreferrer">Get directions</a></div><div class="visit-art"><img src="assets/silver-bangles-clean.png" alt="Silver bangles displayed on a red velvet tray at Yash Jewellers" loading="lazy" width="942" height="1670" /></div></section>
+
+    <section id="enquire" class="contact">
+      <div class="shell contact-grid">
+        <div><h2>Let’s find your next piece.</h2><p>Tell us the collection and occasion you have in mind. Create a message to copy into Instagram or bring along to the showroom.</p><p class="contact-note">This page prepares your message; it does not send an enquiry.</p><a class="text-link" href="https://www.instagram.com/yash_jwellers_kawardha/" target="_blank" rel="noreferrer">Open Yash Jewellers on Instagram</a></div>
+        <form id="enquiry-form">
+          <label>Your name (optional)<input name="name" autocomplete="name" maxlength="100" placeholder="Your name" /></label>
+          <label>Which collection interests you?<select required name="interest"><option value="">Choose a collection</option><option>Gold jewellery</option><option>Bridal sets</option><option>Silver jewellery</option><option>Something else</option></select></label>
+          <label>Your occasion or design ideas (optional)<textarea name="message" maxlength="1500" placeholder="A wedding, a gift, or something just for you…"></textarea></label>
+          <button class="button" type="submit">Create my message</button>
+          <div id="message-result" hidden>
+            <label for="prepared-message">Your message<textarea id="prepared-message" readonly></textarea></label>
+            <button class="button" id="copy-message" type="button">Copy message</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><span>© 2026 Yash Jewellers</span><span>Naveen Bazar, Kawardha · Chhattisgarh</span></footer>
+  <script>
+    const form = document.getElementById('enquiry-form');
+    const result = document.getElementById('message-result');
+    const prepared = document.getElementById('prepared-message');
+    const status = document.querySelector('.form-status');
+    document.querySelectorAll('[data-interest]').forEach(card => {
+      card.addEventListener('click', () => {
+        form.elements.interest.value = card.dataset.interest;
+        result.hidden = true;
+      });
+    });
+    form.addEventListener('input', () => { result.hidden = true; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      prepared.value = ['Hello Yash Jewellers,', data.get('name').trim() ? 'My name is ' + data.get('name').trim() + '.' : '', 'I’m interested in ' + data.get('interest').toLowerCase() + '.', data.get('message').trim(), 'Could you share the available designs and details?'].filter(Boolean).join('\n');
+      result.hidden = false;
+      status.textContent = 'Message ready. Copy it and send it through Instagram, or show it at the showroom.';
+      prepared.focus();
+    });
+    document.getElementById('copy-message').addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(prepared.value);
+        status.textContent = 'Copied. Open Instagram to paste and send your message.';
+      } catch {
+        prepared.focus();
+        prepared.select();
+        status.textContent = 'Select and copy the message above, then paste it into Instagram.';
+      }
+    });
+  </script>
+</body>
+</html>
