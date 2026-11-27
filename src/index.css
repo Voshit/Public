@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafd;
+  --foreground: #131e2b;
+  --card: #ffffff;
+  --primary: #234877;
+  --primary-hover: #13335a;
+  --primary-foreground: #f8fafd;
+  --secondary: #ebf3fa;
+  --secondary-foreground: #1b2a3c;
+  --muted: #eff4f9;
+  --muted-foreground: #5f6a77;
+  --accent: #d6ecf9;
+  --accent-foreground: #13335a;
+  --border: #dbe2e9;
+  --ring: #436590;
+  --emerald: #00bc7d;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-display {
+  font-family: 'DM Serif Text', Georgia, serif;
+  font-weight: 400;
+}
+
+.font-sans-ui {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-signature {
+  font-family: 'Caveat', cursive;
+}
+
+/* Soft atmospheric light-clinical canvas using original drpawanshukla.com palette */
+.ambient-canvas {
+  background-color: #f8fafd;
+  background-image:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(214, 236, 249, 0.55) 0%, rgba(235, 243, 250, 0.25) 55%, transparent 80%),
+    radial-gradient(ellipse 45% 28% at 6% 14%, rgba(35, 72, 119, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 28% at 94% 45%, rgba(214, 236, 249, 0.35) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 30% at 10% 78%, rgba(214, 236, 249, 0.32) 0%, transparent 72%);
+}
+
+/* Subtle dot-grid texture from original hero */
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(19, 30, 43, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Reference CTA geometry (sharp 0px corners, elevate lift on hover) in original #234877 navy */
+.cta-elevate {
+  background-color: #234877;
+  color: #f8fafd;
+  border-radius: 0;
+  box-shadow: 0 12px 28px -4px rgba(35, 72, 119, 0.34);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.cta-elevate:hover {
+  transform: translateY(-5px);
+  background-color: #13335a;
+  box-shadow: 0 18px 34px -6px rgba(19, 51, 90, 0.4), 0 8px 14px -6px rgba(19, 30, 43, 0.18);
+}
+
+.cta-elevate:active {
+  transform: translateY(-2px);
+}
+
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe2e9;
+  box-shadow: 0 10px 30px -16px rgba(19, 30, 43, 0.08);
+}
+
+.surface-card-interactive {
+  background-color: #ffffff;
+  border: 1px solid #dbe2e9;
+  box-shadow: 0 10px 28px -16px rgba(19, 30, 43, 0.07);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: rgba(35, 72, 119, 0.45);
+  box-shadow: 0 18px 36px -14px rgba(35, 72, 119, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Subtle light scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafd;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #234877;
+}
