@@ -37,6 +37,10 @@ jobs:
         run: |
           mkdir -p dist/previews/yash-jewellers
           cp -R previews/yash-jewellers/. dist/previews/yash-jewellers/
+      - name: Add Arth Grow Financial Services preview
+        run: |
+          mkdir -p dist/previews/arth-grow-financial-services
+          cp -R previews/arth-grow-financial-services/. dist/previews/arth-grow-financial-services/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
